@@ -1,0 +1,836 @@
+{
+  "format_version": "1.19.0",
+  "animation_controllers": {
+    "player.hold_offhand": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "empty"
+          ],
+          "blend_transition": 0.0
+        }
+      }
+    },
+    "player.hold_mainhand": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "empty"
+          ],
+          "blend_transition": 0.12,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "sword_draw": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':sword'))"
+            },
+            {
+              "trident_draw": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':spear'))"
+            },
+            {
+              "item_draw": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ysm.has_mainhand&&!ctrl.hold('mainhand',':sword')&&!ctrl.hold('mainhand',':spear')&&!focus.is_caster)"
+            }
+          ]
+        },
+        "sword_draw": {
+          "animations": [
+            "hz_sword_draw"
+          ],
+          "blend_transition": 0.08,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':sword'))"
+            },
+            {
+              "sword_sprint": "q.all_animations_finished&&ctrl.run"
+            },
+            {
+              "sword_idle": "q.all_animations_finished&&ctrl.idle"
+            },
+            {
+              "sword_move": "q.all_animations_finished&&!ctrl.idle"
+            }
+          ]
+        },
+        "sword_idle": {
+          "animations": [
+            "hz_sword_idle"
+          ],
+          "blend_transition": 0.14,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':sword'))"
+            },
+            {
+              "sword_sprint": "ctrl.run"
+            },
+            {
+              "sword_move": "!ctrl.idle"
+            }
+          ]
+        },
+        "sword_move": {
+          "animations": [
+            "hz_sword_move"
+          ],
+          "blend_transition": 0.14,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':sword'))"
+            },
+            {
+              "sword_sprint": "ctrl.run"
+            },
+            {
+              "sword_idle": "ctrl.idle"
+            }
+          ]
+        },
+        "sword_sprint": {
+          "animations": [
+            "hz_sword_sprint"
+          ],
+          "blend_transition": 0.14,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':sword'))"
+            },
+            {
+              "sword_idle": "ctrl.idle"
+            },
+            {
+              "sword_move": "!ctrl.run"
+            }
+          ]
+        },
+        "trident_draw": {
+          "animations": [
+            "hz_trident_draw"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':spear'))"
+            },
+            {
+              "trident_idle": "q.all_animations_finished&&ctrl.idle"
+            },
+            {
+              "trident_move": "q.all_animations_finished&&!ctrl.idle"
+            }
+          ]
+        },
+        "trident_idle": {
+          "animations": [
+            "hz_trident_idle"
+          ],
+          "blend_transition": 0.16,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':spear'))"
+            },
+            {
+              "trident_move": "!ctrl.idle"
+            }
+          ]
+        },
+        "trident_move": {
+          "animations": [
+            "hz_trident_move"
+          ],
+          "blend_transition": 0.16,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':spear'))"
+            },
+            {
+              "trident_idle": "ctrl.idle"
+            }
+          ]
+        },
+        "item_draw": {
+          "animations": [
+            "hz_item_draw"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ysm.has_mainhand&&!ctrl.hold('mainhand',':sword')&&!ctrl.hold('mainhand',':spear')&&!focus.is_caster)"
+            },
+            {
+              "item_hold": "q.all_animations_finished"
+            }
+          ]
+        },
+        "item_hold": {
+          "animations": [
+            "hz_item_hold"
+          ],
+          "blend_transition": 0.14,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ysm.has_mainhand&&!ctrl.hold('mainhand',':sword')&&!ctrl.hold('mainhand',':spear')&&!focus.is_caster)"
+            }
+          ]
+        }
+      }
+    },
+    "player.post_hold": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "empty"
+          ],
+          "blend_transition": 0.14,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "off_shield": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('offhand',':shield'))"
+            },
+            {
+              "off_item": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ysm.has_offhand&&!focus.is_offhand_caster&&!ctrl.hold('offhand',':shield'))"
+            }
+          ]
+        },
+        "off_shield": {
+          "animations": [
+            "hz_off_shield_idle"
+          ],
+          "blend_transition": 0.14,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('offhand',':shield'))"
+            },
+            {
+              "off_shield_block": "ctrl.use('offhand',':shield')"
+            }
+          ]
+        },
+        "off_shield_block": {
+          "animations": [
+            "hz_off_shield_block"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('offhand',':shield'))"
+            },
+            {
+              "off_shield": "!ctrl.use('offhand',':shield')"
+            }
+          ]
+        },
+        "off_item": {
+          "animations": [
+            "hz_off_item_hold"
+          ],
+          "blend_transition": 0.14,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ysm.has_offhand&&!focus.is_offhand_caster&&!ctrl.hold('offhand',':shield'))"
+            }
+          ]
+        }
+      }
+    },
+    "player.swing": {
+      "initial_state": "ysm-builtin",
+      "states": {
+        "ysm-builtin": {
+          "animations": [],
+          "blend_transition": 0.0,
+          "transitions": [
+            {
+              "suppress": "(ctrl.hold('mainhand',':sword')||ctrl.hold('mainhand',':spear'))"
+            }
+          ]
+        },
+        "suppress": {
+          "animations": [
+            "empty"
+          ],
+          "blend_transition": 0.0,
+          "transitions": [
+            {
+              "ysm-builtin": "!(ctrl.hold('mainhand',':sword')||ctrl.hold('mainhand',':spear'))"
+            }
+          ]
+        }
+      }
+    },
+    "player.post_swing": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "empty"
+          ],
+          "on_entry": [
+            "v.hz_sw_open=math.random_integer(0,3);"
+          ],
+          "blend_transition": 0.06,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "sw_jump": "(!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&!q.is_on_ground"
+            },
+            {
+              "sw_cut_r": "(!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&v.hz_sw_open==0"
+            },
+            {
+              "sw_thrust": "(!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&v.hz_sw_open==1"
+            },
+            {
+              "sw_sweep": "(!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&v.hz_sw_open==2"
+            },
+            {
+              "sw_drop": "(!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)"
+            },
+            {
+              "trident_thrust": "(!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&(ctrl.swing('mainhand',':spear')&&ysm.swing_time<=1)"
+            }
+          ]
+        },
+        "sw_cut_r": {
+          "animations": [
+            "hz_sw_cut_r"
+          ],
+          "on_entry": [
+            "v.hz_sw_next=math.random_integer(0,1);"
+          ],
+          "blend_transition": 0.04,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "q.all_animations_finished||!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':sword'))"
+            },
+            {
+              "sw_jump": "q.anim_time>=0.14&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&!q.is_on_ground"
+            },
+            {
+              "sw_cut_l": "q.anim_time>=0.15&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&v.hz_sw_next==0"
+            },
+            {
+              "sw_thrust": "q.anim_time>=0.15&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)"
+            }
+          ]
+        },
+        "sw_cut_l": {
+          "animations": [
+            "hz_sw_cut_l"
+          ],
+          "on_entry": [
+            "v.hz_sw_next=math.random_integer(0,1);"
+          ],
+          "blend_transition": 0.04,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "q.all_animations_finished||!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':sword'))"
+            },
+            {
+              "sw_jump": "q.anim_time>=0.14&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&!q.is_on_ground"
+            },
+            {
+              "sw_sweep": "q.anim_time>=0.15&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&v.hz_sw_next==0"
+            },
+            {
+              "sw_cross": "q.anim_time>=0.15&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)"
+            }
+          ]
+        },
+        "sw_thrust": {
+          "animations": [
+            "hz_sw_thrust"
+          ],
+          "on_entry": [
+            "v.hz_sw_next=math.random_integer(0,1);"
+          ],
+          "blend_transition": 0.04,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "q.all_animations_finished||!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':sword'))"
+            },
+            {
+              "sw_jump": "q.anim_time>=0.14&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&!q.is_on_ground"
+            },
+            {
+              "sw_cut_r": "q.anim_time>=0.15&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&v.hz_sw_next==0"
+            },
+            {
+              "sw_drop": "q.anim_time>=0.15&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)"
+            }
+          ]
+        },
+        "sw_sweep": {
+          "animations": [
+            "hz_sw_sweep"
+          ],
+          "on_entry": [
+            "v.hz_sw_next=math.random_integer(0,1);"
+          ],
+          "blend_transition": 0.04,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "q.all_animations_finished||!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':sword'))"
+            },
+            {
+              "sw_jump": "q.anim_time>=0.14&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&!q.is_on_ground"
+            },
+            {
+              "sw_cut_l": "q.anim_time>=0.15&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&v.hz_sw_next==0"
+            },
+            {
+              "sw_cross": "q.anim_time>=0.15&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)"
+            }
+          ]
+        },
+        "sw_drop": {
+          "animations": [
+            "hz_sw_drop"
+          ],
+          "on_entry": [
+            "v.hz_sw_next=math.random_integer(0,1);"
+          ],
+          "blend_transition": 0.04,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "q.all_animations_finished||!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':sword'))"
+            },
+            {
+              "sw_jump": "q.anim_time>=0.14&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&!q.is_on_ground"
+            },
+            {
+              "sw_cut_l": "q.anim_time>=0.15&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&v.hz_sw_next==0"
+            },
+            {
+              "sw_thrust": "q.anim_time>=0.15&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)"
+            }
+          ]
+        },
+        "sw_cross": {
+          "animations": [
+            "hz_sw_cross"
+          ],
+          "on_entry": [
+            "v.hz_sw_next=math.random_integer(0,1);"
+          ],
+          "blend_transition": 0.04,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "q.all_animations_finished||!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':sword'))"
+            },
+            {
+              "sw_jump": "q.anim_time>=0.16&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&!q.is_on_ground"
+            },
+            {
+              "sw_thrust": "q.anim_time>=0.17&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&v.hz_sw_next==0"
+            },
+            {
+              "sw_cut_r": "q.anim_time>=0.17&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)"
+            }
+          ]
+        },
+        "sw_jump": {
+          "animations": [
+            "hz_sw_jump"
+          ],
+          "blend_transition": 0.04,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "q.all_animations_finished||!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':sword'))"
+            },
+            {
+              "sw_cut_l": "q.anim_time>=0.15&&(ctrl.swing('mainhand',':sword')&&ysm.swing_time<=1)&&q.is_on_ground"
+            }
+          ]
+        },
+        "trident_thrust": {
+          "animations": [
+            "hz_trident_thrust"
+          ],
+          "blend_transition": 0.06,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "q.all_animations_finished||!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.hold('mainhand',':spear'))"
+            }
+          ]
+        }
+      }
+    },
+    "player.use": {
+      "initial_state": "ysm-builtin",
+      "states": {
+        "ysm-builtin": {
+          "animations": [],
+          "blend_transition": 0.0,
+          "transitions": [
+            {
+              "suppress": "(ctrl.use('mainhand',':spear')||focus.cast_phase>0)"
+            }
+          ]
+        },
+        "suppress": {
+          "animations": [
+            "empty"
+          ],
+          "blend_transition": 0.0,
+          "transitions": [
+            {
+              "ysm-builtin": "!(ctrl.use('mainhand',':spear')||focus.cast_phase>0)"
+            }
+          ]
+        }
+      }
+    },
+    "player.post_use": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "empty"
+          ],
+          "blend_transition": 0.12,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "trident_charge": "(!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.use('mainhand',':spear')"
+            },
+            {
+              "cast_offhand_instant": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand==2)&&focus.cast_phase==2"
+            },
+            {
+              "cast_offhand_sustain": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand==2)&&(focus.cast_phase==1||focus.cast_phase==3)"
+            },
+            {
+              "cast_charge_down": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==1&&focus.cast_action==4"
+            },
+            {
+              "cast_charge_up": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==1&&focus.cast_action==2"
+            },
+            {
+              "cast_charge_imbue": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==1&&focus.cast_action==3"
+            },
+            {
+              "cast_charge_point": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==1"
+            },
+            {
+              "cast_instant_down": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==2&&focus.cast_action==4"
+            },
+            {
+              "cast_instant_up": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==2&&focus.cast_action==2"
+            },
+            {
+              "cast_instant_imbue": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==2&&focus.cast_action==3"
+            },
+            {
+              "cast_instant_point": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==2"
+            },
+            {
+              "cast_channel_down": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3&&focus.cast_action==4"
+            },
+            {
+              "cast_channel_up": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3&&focus.cast_action==2"
+            },
+            {
+              "cast_channel_imbue": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3&&focus.cast_action==3"
+            },
+            {
+              "cast_channel_point": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3"
+            }
+          ]
+        },
+        "trident_charge": {
+          "animations": [
+            "hz_trident_charge"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "trident_throw": "(!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&!ctrl.use('mainhand',':spear')"
+            },
+            {
+              "default": "!(!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))"
+            }
+          ]
+        },
+        "trident_throw": {
+          "animations": [
+            "hz_trident_throw"
+          ],
+          "blend_transition": 0.04,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "trident_charge": "(!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&ctrl.use('mainhand',':spear')"
+            },
+            {
+              "default": "q.all_animations_finished||!(!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.swim||ctrl.elytra_fly||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))"
+            }
+          ]
+        },
+        "cast_charge_point": {
+          "animations": [
+            "hz_cast_charge_point"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "cast_instant_point": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==2&&focus.cast_action<=1"
+            },
+            {
+              "cast_instant_up": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==2&&focus.cast_action==2"
+            },
+            {
+              "cast_instant_imbue": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==2&&focus.cast_action==3"
+            },
+            {
+              "cast_instant_down": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==2&&focus.cast_action==4"
+            },
+            {
+              "cast_channel_point": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3&&focus.cast_action<=1"
+            },
+            {
+              "cast_channel_up": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3&&focus.cast_action==2"
+            },
+            {
+              "cast_channel_imbue": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3&&focus.cast_action==3"
+            },
+            {
+              "cast_channel_down": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3&&focus.cast_action==4"
+            },
+            {
+              "default": "!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_phase>0)"
+            }
+          ]
+        },
+        "cast_charge_up": {
+          "animations": [
+            "hz_cast_charge_up"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "cast_instant_up": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==2&&focus.cast_action==2"
+            },
+            {
+              "cast_instant_point": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==2"
+            },
+            {
+              "cast_channel_up": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3&&focus.cast_action==2"
+            },
+            {
+              "cast_channel_point": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3"
+            },
+            {
+              "default": "!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_phase>0)"
+            }
+          ]
+        },
+        "cast_charge_imbue": {
+          "animations": [
+            "hz_cast_charge_imbue"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "cast_instant_imbue": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==2&&focus.cast_action==3"
+            },
+            {
+              "cast_instant_point": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==2"
+            },
+            {
+              "cast_channel_imbue": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3&&focus.cast_action==3"
+            },
+            {
+              "cast_channel_point": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3"
+            },
+            {
+              "default": "!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_phase>0)"
+            }
+          ]
+        },
+        "cast_charge_down": {
+          "animations": [
+            "hz_cast_charge_down"
+          ],
+          "blend_transition": 0.12,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "cast_instant_down": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==2&&focus.cast_action==4"
+            },
+            {
+              "cast_instant_point": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==2"
+            },
+            {
+              "cast_channel_down": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3&&focus.cast_action==4"
+            },
+            {
+              "cast_channel_point": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3"
+            },
+            {
+              "default": "!((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_phase>0)"
+            }
+          ]
+        },
+        "cast_instant_point": {
+          "animations": [
+            "hz_cast_instant_point"
+          ],
+          "blend_transition": 0.04,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "q.all_animations_finished||!(!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))"
+            },
+            {
+              "cast_charge_down": "q.anim_time>=0.18&&((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==1&&focus.cast_action==4"
+            },
+            {
+              "cast_charge_point": "q.anim_time>=0.18&&((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==1"
+            },
+            {
+              "cast_channel_point": "q.anim_time>=0.18&&((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3"
+            }
+          ]
+        },
+        "cast_instant_up": {
+          "animations": [
+            "hz_cast_instant_up"
+          ],
+          "blend_transition": 0.05,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "q.all_animations_finished||!(!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))"
+            }
+          ]
+        },
+        "cast_instant_imbue": {
+          "animations": [
+            "hz_cast_instant_imbue"
+          ],
+          "blend_transition": 0.05,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "q.all_animations_finished||!(!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))"
+            }
+          ]
+        },
+        "cast_instant_down": {
+          "animations": [
+            "hz_cast_instant_down"
+          ],
+          "blend_transition": 0.05,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "q.all_animations_finished||!(!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))"
+            }
+          ]
+        },
+        "cast_channel_point": {
+          "animations": [
+            "hz_cast_channel_point"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "!(((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3)"
+            }
+          ]
+        },
+        "cast_channel_up": {
+          "animations": [
+            "hz_cast_channel_up"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "!(((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3)"
+            }
+          ]
+        },
+        "cast_channel_imbue": {
+          "animations": [
+            "hz_cast_channel_imbue"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "!(((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3)"
+            }
+          ]
+        },
+        "cast_channel_down": {
+          "animations": [
+            "hz_cast_channel_down"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "!(((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand!=2)&&focus.cast_phase==3)"
+            }
+          ]
+        },
+        "cast_offhand_instant": {
+          "animations": [
+            "hz_cast_offhand_instant"
+          ],
+          "blend_transition": 0.05,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "default": "q.all_animations_finished||!(!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))"
+            }
+          ]
+        },
+        "cast_offhand_sustain": {
+          "animations": [
+            "hz_cast_offhand_sustain"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "cast_offhand_instant": "((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand==2)&&focus.cast_phase==2"
+            },
+            {
+              "default": "!(((!(ctrl.sleep||ctrl.playing_extra_animation||ctrl.ladder_up||ctrl.ladder_down||ctrl.ladder_stillness||ctrl.riptide))&&focus.cast_hand==2)&&(focus.cast_phase==1||focus.cast_phase==3))"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "spec": 2,
+  "metadata": {
+    "name": "光 (Zero)",
+    "tips": "光 (Zero) · Arcaea 二创花嫁模型 (YSM 3.0-snap2) | 免费非商用 CC-BY-NC-SA 4.0 · 推荐搭配 ysm-mesh-deform 与圣光与碎片模组",
+    "license": {
+      "type": "CC-BY-NC-SA 4.0",
+      "desc": "Free, non-commercial Arcaea (lowiro) fan-work YSM 3.0 model by LQ丶 (lq.wylqpd). Original character Hikari (Zero) belongs to lowiro."
+    },
+    "authors": [
+      {
+        "name": "LQ丶",
+        "role": "Model, Bridal Veil, Hair Physics & Animations",
+        "comment": "lq.wylqpd · Free non-commercial Arcaea fan-work for YSM 3.0-snap2"
+      }
+    ]
+  },
+  "properties": {
+    "height_scale": 0.80665986,
+    "width_scale": 0.78949688,
+    "preview_animation": "gui",
+    "disable_preview_rotation": false,
+    "extra_animation": {
+      "portrait_pose": "立绘坐姿",
+      "hikari_wardrobe": "#hikari_wardrobe"
+    },
+    "extra_animation_buttons": [
+      {
+        "id": "hikari_wardrobe",
+        "name": "光 · 外观",
+        "config_forms": [
+          {
+            "type": "checkbox",
+            "title": "隐藏袜子",
+            "description": "勾选后隐藏双腿白袜",
+            "value": "v.roaming.hz_hide_socks"
+          },
+          {
+            "type": "checkbox",
+            "title": "隐藏头纱",
+            "description": "勾选后隐藏花嫁头纱",
+            "value": "v.roaming.hz_veil"
+          },
+          {
+            "type": "checkbox",
+            "title": "还原剑",
+            "description": "勾选后隐藏专属结晶玻璃剑并显示原版/模组剑外观",
+            "value": "v.roaming.hz_hide_sword"
+          }
+        ]
+      }
+    ]
+  },
+  "files": {
+    "player": {
+      "model": {
+        "main": "models/main.json",
+        "arm": "models/arm.json"
+      },
+      "animation": {
+        "main": "animations/main.animation.json",
+        "fp_arm": "animations/fp.arm.animation.json",
+        "extra": "animations/extra.animation.json",
+        "tac": "animations/tac.head-compat.animation.json",
+        "parcool": "animations/parcool.head-compat.animation.json",
+        "slashblade": "animations/slashblade.head-compat.animation.json"
+      },
+      "texture": [
+        "textures/default.png"
+      ],
+      "animation_controllers": [
+        "controller/main_controllers.json"
+      ]
+    },
+    "language_path": "lang"
+  }
+}

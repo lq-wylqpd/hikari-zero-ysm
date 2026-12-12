@@ -1,0 +1,68 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "parallel0": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "RightArm": {
+          "rotation": [
+            "0.65*math.sin(q.life_time*90)-1*0.68*(math.clamp(q.ground_speed,0,4)*math.sin(q.modified_distance_moved*92))-8*((1-ysm.swinging_arm)*ysm.swinging*math.sin(180*ysm.attack_time))-3*q.is_using_item",
+            "-1*2.5*((1-ysm.swinging_arm)*ysm.swinging*math.sin(180*ysm.attack_time))",
+            "1*0.29*(math.clamp(q.ground_speed,0,4)*math.sin(q.modified_distance_moved*92))"
+          ],
+          "position": [
+            0,
+            "0.042*math.clamp(q.ground_speed,0,4)*math.cos(q.modified_distance_moved*184)",
+            "-0.23*((1-ysm.swinging_arm)*ysm.swinging*math.sin(180*ysm.attack_time))"
+          ]
+        },
+        "RightForeArm": {
+          "rotation": [
+            "-2-4*((1-ysm.swinging_arm)*ysm.swinging*math.sin(180*ysm.attack_time))-3*q.is_using_item-0.25*(math.clamp(q.ground_speed,0,4)*math.sin(q.modified_distance_moved*92))",
+            0,
+            0
+          ]
+        },
+        "RightHand": {
+          "rotation": [
+            "0.5*math.sin(q.life_time*90-30)-4*((1-ysm.swinging_arm)*ysm.swinging*math.sin(180*ysm.attack_time))-4*q.is_using_item",
+            0,
+            "-1*2*((1-ysm.swinging_arm)*ysm.swinging*math.sin(180*ysm.attack_time))"
+          ]
+        },
+        "LeftArm": {
+          "rotation": [
+            "0.65*math.sin(q.life_time*90)--1*0.68*(math.clamp(q.ground_speed,0,4)*math.sin(q.modified_distance_moved*92))-8*(ysm.swinging_arm*ysm.swinging*math.sin(180*ysm.attack_time))-3*q.is_using_item",
+            "1*2.5*(ysm.swinging_arm*ysm.swinging*math.sin(180*ysm.attack_time))",
+            "-1*0.29*(math.clamp(q.ground_speed,0,4)*math.sin(q.modified_distance_moved*92))"
+          ],
+          "position": [
+            0,
+            "0.042*math.clamp(q.ground_speed,0,4)*math.cos(q.modified_distance_moved*184)",
+            "-0.23*(ysm.swinging_arm*ysm.swinging*math.sin(180*ysm.attack_time))"
+          ]
+        },
+        "LeftForeArm": {
+          "rotation": [
+            "-2-4*(ysm.swinging_arm*ysm.swinging*math.sin(180*ysm.attack_time))-3*q.is_using_item-0.25*(math.clamp(q.ground_speed,0,4)*math.sin(q.modified_distance_moved*92))",
+            0,
+            0
+          ]
+        },
+        "LeftHand": {
+          "rotation": [
+            "0.5*math.sin(q.life_time*90-30)-4*(ysm.swinging_arm*ysm.swinging*math.sin(180*ysm.attack_time))-4*q.is_using_item",
+            0,
+            "1*2*(ysm.swinging_arm*ysm.swinging*math.sin(180*ysm.attack_time))"
+          ]
+        }
+      }
+    },
+    "parallel1": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {}
+    }
+  }
+}

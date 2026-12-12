@@ -1,0 +1,352 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "portrait_pose": {
+      "loop": true,
+      "animation_length": 1.0,
+      "bones": {
+        "Waist": {
+          "position": [
+            0,
+            -9.85,
+            0
+          ],
+          "rotation": [
+            -4.0,
+            -7.0,
+            -5.0
+          ]
+        },
+        "Body": {
+          "position": [
+            0,
+            -1.35,
+            0
+          ],
+          "rotation": [
+            11.0,
+            11.0,
+            -5.0
+          ]
+        },
+        "AllHead": {
+          "rotation": [
+            -5.0,
+            0,
+            0
+          ]
+        },
+        "Head": {
+          "rotation": [
+            -7.0,
+            -2.0,
+            -6.0
+          ]
+        },
+        "HairBack": {
+          "rotation": [
+            6.0,
+            0,
+            0
+          ]
+        },
+        "HairBackUpper": {
+          "rotation": [
+            7.0,
+            0,
+            0
+          ]
+        },
+        "HairBackMid": {
+          "rotation": [
+            9.0,
+            -9.0,
+            0
+          ]
+        },
+        "HairBackLower": {
+          "rotation": [
+            73.0,
+            -17.0,
+            10.0
+          ]
+        },
+        "HairFrontRight": {
+          "rotation": [
+            -8.0,
+            0,
+            8.0
+          ]
+        },
+        "HairFrontRightLower": {
+          "rotation": [
+            -7.0,
+            0,
+            10.0
+          ]
+        },
+        "HairFrontLeft": {
+          "rotation": [
+            10.0,
+            0,
+            -13.0
+          ]
+        },
+        "HairFrontLeftLower": {
+          "rotation": [
+            12.0,
+            0,
+            -4.0
+          ]
+        },
+        "HairSideL": {
+          "rotation": [
+            0,
+            0,
+            -8.0
+          ]
+        },
+        "HairSideR": {
+          "rotation": [
+            0,
+            0,
+            8.0
+          ]
+        },
+        "Veil": {
+          "rotation": [
+            4.0,
+            0,
+            0
+          ]
+        },
+        "VeilUpper": {
+          "rotation": [
+            9.0,
+            0,
+            0
+          ]
+        },
+        "VeilMid": {
+          "rotation": [
+            26.0,
+            -2.0,
+            2.0
+          ]
+        },
+        "VeilLower": {
+          "rotation": [
+            36.0,
+            0,
+            0
+          ],
+          "position": [
+            0.06349,
+            0.19502,
+            0.13259
+          ]
+        },
+        "VeilHem": {
+          "rotation": [
+            37.0,
+            0,
+            0
+          ]
+        },
+        "VeilRibbonR": {
+          "rotation": [
+            24.0,
+            8.0,
+            -12.0
+          ]
+        },
+        "VeilRibbonL": {
+          "rotation": [
+            11.0,
+            -12.0,
+            14.0
+          ]
+        },
+        "VeilDecorAsym": {
+          "rotation": [
+            4.0,
+            0,
+            0
+          ],
+          "position": [
+            0.08175,
+            -0.08985,
+            0.29005
+          ]
+        },
+        "SkirtDrape": {
+          "rotation": [
+            -3.0,
+            1.0,
+            3.0
+          ]
+        },
+        "SkirtFront": {
+          "rotation": [
+            -69.0,
+            -5.0,
+            3.0
+          ],
+          "position": [
+            0.01968,
+            0.14804,
+            0.01399
+          ]
+        },
+        "SkirtBack": {
+          "rotation": [
+            74.0,
+            4.0,
+            2.0
+          ]
+        },
+        "SkirtSideL": {
+          "rotation": [
+            -27.0,
+            -7.0,
+            -45.0
+          ]
+        },
+        "SkirtSideR": {
+          "rotation": [
+            3.0,
+            2.0,
+            39.0
+          ]
+        },
+        "RightLeg": {
+          "rotation": [
+            -94.98513,
+            -27.54023,
+            63.67906
+          ]
+        },
+        "RightLowerLeg": {
+          "rotation": [
+            151.98034,
+            0,
+            0
+          ]
+        },
+        "LeftLeg": {
+          "rotation": [
+            -38.86236,
+            -12.70494,
+            -49.89861
+          ]
+        },
+        "LeftLowerLeg": {
+          "rotation": [
+            149.91148,
+            0,
+            0
+          ]
+        },
+        "RightFoot": {
+          "rotation": [
+            27.0,
+            3.0,
+            -6.0
+          ],
+          "position": [
+            -0.50703,
+            0.00728,
+            0.39047
+          ]
+        },
+        "LeftFoot": {
+          "rotation": [
+            10.0,
+            -5.0,
+            -12.0
+          ],
+          "position": [
+            0.42775,
+            0.01885,
+            0.34522
+          ]
+        },
+        "RightArm": {
+          "rotation": [
+            -46.03845,
+            -65.42668,
+            26.79948
+          ]
+        },
+        "RightForeArm": {
+          "rotation": [
+            11.5379,
+            1.49333,
+            -1.88331
+          ]
+        },
+        "LeftArm": {
+          "rotation": [
+            -126.80727,
+            -62.23679,
+            134.20785
+          ]
+        },
+        "LeftForeArm": {
+          "rotation": [
+            101.46113,
+            -7.27943,
+            -6.8633
+          ]
+        },
+        "RightHand": {
+          "rotation": [
+            -25.0,
+            0,
+            -4.0
+          ],
+          "position": [
+            0.00234,
+            -0.66258,
+            0.0994
+          ]
+        },
+        "LeftHand": {
+          "rotation": [
+            -7.0,
+            -3.0,
+            7.0
+          ]
+        },
+        "SkirtFrontHem": {
+          "rotation": [
+            4.485,
+            0,
+            -0.18
+          ]
+        },
+        "SkirtBackHem": {
+          "rotation": [
+            -4.0,
+            0,
+            -0.12
+          ]
+        },
+        "SkirtSideRHem": {
+          "rotation": [
+            -0.195,
+            0,
+            -2.34
+          ]
+        },
+        "SkirtSideLHem": {
+          "rotation": [
+            1.755,
+            0,
+            2.7
+          ]
+        }
+      }
+    }
+  }
+}
